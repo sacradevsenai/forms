@@ -6,34 +6,42 @@
     <title>Formulário de Cadastro</title>
     <link rel="icon" href="favicon.ico">
     <link rel="stylesheet" href="styles.css">
-
     
     <meta name="description" content="Exercício de criação de formulários em HTML">
 
-    
     <meta property="og:title" content="Formulários interativos" />
     <meta property="og:description" content="Formulários produzidos em html" />
     <meta property="og:url" content="https://sacradevsenai.github.io/forms/" />
     <meta property="og:type" content="forms" />
+
+    <script src="script.js"></script>
 </head>
 <body>
-    <form action="">
+    <h2>Formulário de Inscrição</h2>
+    <form>
         <label for="name">Nome Completo</label><br>
         <input type="text" name="name" id="name" required><br>
+
         <label for="email">Email</label><br>
-        <input type="email" name="email" id="email" required>
+        <input type="email" name="email" id="email" required><br>
+
         <label for="password">Senha</label><br>
         <input type="password" name="password" id="password" required><br>
+
         <label for="bornday">Data de nascimento</label><br>
         <input type="date" name="bornday" id="bornday" required><br>
-        <label for="cpf">CPF</label><br>
-        <input type="number" required><br>
+
+        <label for="cpf">CPF (apenas números)</label><br>
+        <input type="text" name="cpf" id="cpf" maxlength="11" placeholder="00000000000" required><br>
+
         <label for="mothername">Nome da Mãe</label><br>
-        <input type="text" name="mothername" id="mothername"><br>
+        <input type="text" name="mothername" id="mothername" required><br>
+
         <label for="dadname">Nome do Pai</label><br>
-        <input type="text" name="dadname" id="dadname"><br>
+        <input type="text" name="dadname" id="dadname" required><br>
+
         <label for="estadocivil">Estado Civil</label><br>
-        <select name="estadocivil" id="estadocivil">
+        <select name="estadocivil" id="estadocivil" required>
             <option value="solteiro">Solteiro</option>
             <option value="casado">Casado</option>
             <option value="unicaoestavel">União Estável</option>
@@ -42,15 +50,19 @@
         <hr>
         <h4>Endereço</h4>
         <label for="rua">Rua</label><br>
-        <input type="text" name="rua" id="rua"><br>
+        <input type="text" name="rua" id="rua" required><br>
+
         <label for="numerocasa">Número</label><br>
-        <input type="number" name="numerocasa" id="numerocasa"><br>
+        <input type="text" name="numerocasa" id="numerocasa" required><br>
+
         <label for="bairro">Bairro</label><br>
-        <input type="text" name="bairro" id="bairro"><br>
+        <input type="text" name="bairro" id="bairro" required><br>
+
         <label for="cidade">Cidade</label><br>
-        <input type="text" name="cidade" id="cidade"><br>
+        <input type="text" name="cidade" id="cidade" required><br>
+
         <label for="estado">Estados</label><br>
-        <select name="estado" id="estado">
+        <select name="estado" id="estado" required>
             <option value="AC">AC</option>
             <option value="AL">AL</option>
             <option value="AM">AM</option>
@@ -79,25 +91,34 @@
             <option value="SP">SP</option>
             <option value="TO">TO</option>
         </select><br>
-        <label for="cep">CEP</label><br>
-        <input type="number" name="cep" id="cep"><br>
-        <label for="pais">País</label>
-        <input type="text" name="pais" id="pais">
+
+        <label for="cep">CEP (apenas números)</label><br>
+        <input type="text" name="cep" id="cep" maxlength="8" placeholder="50000000" required><br>
+
+        <label for="pais">País</label><br>
+        <input type="text" name="pais" id="pais" required><br>
+
         <hr>
         <h4>Sexo</h4>
-        <input type="radio" name="masculino" id="masculino"><label for="masculino">Masculino</label><br>
-        <input type="radio" name="feminino" id="feminino"><label for="feminino">Feminino</label><br>
+        <input type="radio" name="genero" id="masculino" value="masculino">
+        <label for="masculino">Masculino</label><br>
+        <input type="radio" name="genero" id="feminino" value="feminino">
+        <label for="feminino">Feminino</label><br>
         <hr>
         <h4>Tecnologias</h4>
-        <input type="checkbox"><label for="HTML">HTML</label><br>
-        <input type="checkbox"><label for="CSS">CSS</label><br>
-        <input type="checkbox"><label for="JavaScript">JavaScript</label><br>
-        <input type="checkbox"><label for="Python">Python</label><br>
+        <input type="checkbox" name="tecnologias" id="HTML" value="HTML">
+        <label for="HTML">HTML</label><br>
+        <input type="checkbox" name="tecnologias" id="CSS" value="CSS">
+        <label for="CSS">CSS</label><br>
+        <input type="checkbox" name="tecnologias" id="JavaScript" value="JavaScript">
+        <label for="JavaScript">JavaScript</label><br>
+        <input type="checkbox" name="tecnologias" id="Python" value="Python">
+        <label for="Python">Python</label><br>
         <hr>
         <h4>Comentários</h4>
-        <textarea name="comentario" id="comentario">Degite aqui seu comentário</textarea>
+        <textarea name="comentario" id="comentario" placeholder="Digite aqui seu comentário"></textarea>
         <hr>
-        <button type="submit" aria-required="true">Enviar</button>
+        <button type="submit" onclick="confirmacao()" >Enviar</button>
         <button type="reset">Limpar Formulário</button>
     </form>
 </body>
